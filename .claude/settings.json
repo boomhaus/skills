@@ -8,11 +8,11 @@
     ]
   },
   "enabledPlugins": {
-    "boom-meta@boom-plugins": true,
-    "boom-engineering@boom-plugins": true
+    "boom-meta@boomhaus-skills": true,
+    "boom-engineering@boomhaus-skills": true
   },
   "extraKnownMarketplaces": {
-    "boom-plugins": {
+    "boomhaus-skills": {
       "source": {
         "source": "directory",
         "path": "."

@@ -4,5 +4,7 @@
   "description": "Engineering workflow tools: code review, context-file maintenance, testing review, and feasibility analysis.",
   "author": {
     "name": "rojcyk"
-  }
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
 }

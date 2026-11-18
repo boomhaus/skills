@@ -4,5 +4,7 @@
   "description": "Meta-tooling for authoring the rest of the plugin ecosystem: scaffolds new skills, agents, and MCP servers.",
   "author": {
     "name": "rojcyk"
-  }
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
 }

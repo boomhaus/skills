@@ -4,5 +4,7 @@
   "description": "Business evaluation tools. Panel of investor personas for assessing ideas, product plans, and features.",
   "author": {
     "name": "rojcyk"
-  }
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
 }

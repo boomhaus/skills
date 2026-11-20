@@ -1,0 +1,10 @@
+{
+  "name": "boom-ios",
+  "version": "0.1.0",
+  "description": "iOS standards for single-app SwiftUI projects: Swift code quality, app architecture, testing with Swift Testing, and project setup.",
+  "author": {
+    "name": "rojcyk"
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
+}

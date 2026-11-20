@@ -1,6 +1,6 @@
 {
   "name": "boomhaus-skills",
-  "description": "Boomhaus Claude Code plugins: business evaluation, engineering workflows, TypeScript standards, and plugin-authoring tools.",
+  "description": "Boomhaus Claude Code plugins: business evaluation, engineering workflows, TypeScript standards, iOS standards, and plugin-authoring tools.",
   "owner": {
     "name": "rojcyk"
   },
@@ -24,6 +24,11 @@
       "name": "boom-typescript",
       "source": "./boom-typescript",
       "description": "TypeScript standards: type safety, code clarity, and maintainability guidelines, structural architecture review, and testing standards for tests that catch real regressions."
+    },
+    {
+      "name": "boom-ios",
+      "source": "./boom-ios",
+      "description": "iOS standards for single-app SwiftUI projects: Swift code quality, app architecture, testing with Swift Testing, and project setup."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "boom-engineering",
-  "version": "0.1.0",
-  "description": "Engineering workflow tools: code review, context-file maintenance, testing review, and feasibility analysis.",
+  "version": "0.2.0",
+  "description": "Engineering workflow tools: code review, testing review, and context-file maintenance.",
   "author": {
     "name": "rojcyk"
   },

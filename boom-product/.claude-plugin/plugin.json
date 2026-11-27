@@ -1,0 +1,10 @@
+{
+  "name": "boom-product",
+  "version": "0.1.0",
+  "description": "Product workflow: turn a specification into project docs (PRD, decisions, data model, API and feature docs), design features against an existing codebase, write step-by-step implementation plans with fixed interfaces, and keep the docs in line with code changes.",
+  "author": {
+    "name": "rojcyk"
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
+}

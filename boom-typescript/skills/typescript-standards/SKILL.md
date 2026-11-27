@@ -117,28 +117,7 @@ Code should pass the five-second rule: a reader who knows the codebase should un
 
 ### Comments
 
-**A comment must carry information the code cannot.** Before writing one, ask: could a reader get this from the name, signature, types, or body in front of them? If yes, do not write it -- it costs reading time, drifts out of date, and dilutes the comments that matter. When reviewing or editing, delete such comments.
-
-Never write:
-- Doc comments that restate a name, getter, field, or one-line body (`/** The run id. */` on `get id()`)
-- `@param id the id` / `@returns the result` tags that add nothing beyond the signature
-- Labels repeating the next line (`// Layout.` above layout math, `// --- follow mode ---` above `describe('follow mode')`)
-- Section banners (`// ----- Helpers -----`) -- method and function names already show the grouping
-- Doc comments on test fixtures that repeat the fixture's own `description:` or obvious content
-
-```ts
-// WRONG -- every comment is derivable from the code under it
-/** True for a non-null, non-array object. */
-export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-// CORRECT -- the comment states a fact the code cannot show
-/** Linux caps a single argv string at 128 KiB (MAX_ARG_STRLEN); larger prompts go via stdin. */
-const ARGV_TEXT_LIMIT_BYTES = 128 * 1024
-```
-
-Comments worth keeping: why a choice was made, a non-obvious constraint or invariant, an ordering or race reason, an external tool/OS/protocol quirk, a workaround with its trigger, a pointer to behavior defined elsewhere, test intent the assertion alone does not convey, and lint/TS directives. If a comment is mostly restatement with one useful clause, cut it down to that clause.
+Comment rules live in `/boom-typescript:typescript-comments`: whether a comment should exist, and how to word and format it. Load that skill whenever this one is loaded for writing, editing, or reviewing code.
 
 ## Structural Quality
 

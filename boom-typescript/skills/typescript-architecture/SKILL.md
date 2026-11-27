@@ -54,7 +54,7 @@ class EmailSender {
 
 More than two levels of delegation to reach actual logic. Each layer adds cognitive cost; flag when the layers add no behavior.
 
-Signals: wrapper classes that pass through every call, service classes that delegate to a single repository without adding logic, barrel files that re-export an entire directory creating hidden dependency graphs.
+Signals: wrapper classes that pass through every call, service classes that delegate to a single repository without adding logic. A barrel file that re-exports a directory is the same problem at module level; the rule and its exceptions live in `/boom-typescript:typescript-imports`.
 
 ```ts
 // WRONG: three layers, middle two add nothing
@@ -87,19 +87,6 @@ class UserRepository {
     return db.query<User>("SELECT * FROM users WHERE id = $1", [id]);
   }
 }
-```
-
-```ts
-// WRONG: barrel file that re-exports everything, hiding what depends on what
-// utils/index.ts
-export * from "./strings";
-export * from "./dates";
-export * from "./http";
-export * from "./crypto";
-// A consumer importing { formatDate } from "./utils" silently depends on the entire barrel
-
-// CORRECT: import from the specific module
-import { formatDate } from "./utils/dates";
 ```
 
 ### Dead or Unreachable Code

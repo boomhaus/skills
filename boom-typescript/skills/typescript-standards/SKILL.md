@@ -143,19 +143,9 @@ When code is moved, renamed, or removed:
 - If a public API surface changes, check that consumers (tests, other modules, external callers) are updated
 - Deleted behavior must have evidence of coverage elsewhere -- "this is dead code" requires proof, not assumption
 
-## Named Exports Only
+## Imports and Exports
 
-Use named exports. Do not use default exports.
-
-Default exports allow silent renames at import sites, which breaks symbol search, rename refactors, and tree-shaking.
-
-```ts
-// Bad -- importers can call this anything
-export default function parseConfig() { ... }
-
-// Good -- name is fixed at the export site
-export function parseConfig() { ... }
-```
+Export form, barrel (`index.ts`) files, and import paths live in `/boom-typescript:typescript-imports`. Load that skill whenever this one is loaded for a task that creates, moves, or splits a file, or for a review. In short: named exports, no default exports except where a framework requires one.
 
 ## Exclusions
 

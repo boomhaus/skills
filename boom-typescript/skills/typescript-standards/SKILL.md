@@ -81,6 +81,23 @@ When to use which:
 - Exhaustive switch -- complex per-branch logic, fallthrough behavior
 - Type-mapping -- data-driven lookups where every key needs a value
 
+### Readonly array parameters
+
+When a function you write or edit takes an array it does not own (a parameter, props, a selector result, store state), type it `readonly T[]`. The compiler then rejects `sort`, `reverse`, `splice`, `push`, and index assignment on the caller's array, in this change and in every later one. Callers do not change: a mutable array is assignable to a readonly one.
+
+```ts
+// TS Error: Property 'sort' does not exist on type 'readonly Order[]'
+export function topOrders(orders: readonly Order[], count: number): Order[] {
+  return orders.sort(byTotal).slice(0, count);
+}
+```
+
+- Sort or reverse a copy instead: `[...orders].sort(byTotal)`. Use `orders.toSorted(byTotal)` only where tsconfig `lib` and the runtime are ES2023 or later; do not raise `lib` to get it.
+- It is shallow. The objects inside the array can still be changed; copy an element before changing it.
+- Leave the parameter mutable when the function mutates by contract (it is documented to sort or fill in place), or when the array is passed on to code typed `T[]` that you cannot change.
+- A function that can return its input unchanged needs a `readonly T[]` return type, or must return a copy.
+- Do not convert existing signatures in code the task does not touch, and do not report them in a review.
+
 ### Boundary parsing
 
 Untyped data enters the system at boundaries: HTTP requests, API responses, file reads, environment variables, user input. Parse it into typed data once at the boundary. Do not pass `unknown` or loosely typed data inward and validate it piecemeal throughout the codebase.
@@ -162,7 +179,7 @@ When reviewing or self-evaluating TypeScript changes, apply this confidence fram
 
 **Moderate confidence (flag with explanation):** The issue involves judgment -- naming quality, whether a borderline extraction (one or two responsibilities) is worth doing, or whether a nullable flow is truly unsafe given surrounding code not fully inspected. State the concern and the uncertainty.
 
-**Low confidence (suppress):** The complaint is taste, style preference, depends on broader project conventions not visible in the current context, or is exempted by an explicit carve-out (`as const`, FFI casts with comments, short names in tight scopes, no return type on private helpers, `data` at parse boundaries). Apply the carve-out silently. Do not surface the topic.
+**Low confidence (suppress):** The complaint is taste, style preference, depends on broader project conventions not visible in the current context, or is exempted by an explicit carve-out (`as const`, FFI casts with comments, short names in tight scopes, no return type on private helpers, `data` at parse boundaries, mutable array parameters on functions the change does not touch). Apply the carve-out silently. Do not surface the topic.
 
 WRONG:
 > ## Issue 2: Missing return type on `formatLabel`

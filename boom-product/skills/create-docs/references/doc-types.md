@@ -23,7 +23,7 @@ Choosing between a topic doc and a section of another doc: a topic gets its own 
 
 ## What does not become a doc
 
-- Per-feature specification files with a status and acceptance criteria. Those are plan steps and belong to `create-plan`. `features/<area>.md` describes behaviour by area, not work by ticket.
+- Per-feature specification files with a status and acceptance criteria. Those are plan steps and belong to `/boom-product:create-plan`. `features/<area>.md` describes behaviour by area, not work by ticket.
 - A file-by-file or function-by-function description of the code.
 - The specification's own history: draft numbers, review rounds, items raised and not taken up. A reason that came out of a review goes into the Why of the decision it shaped.
 - Setup instructions an agent needs every session. Those belong in CLAUDE.md or AGENTS.md.
@@ -62,4 +62,4 @@ docs/
 
 File names are lowercase with hyphens, except `PRD.md`. Group routes by resource or by the job they do for a caller (`uploads.md`, `jobs.md`), not one file per route, unless a single route's description runs past a screen.
 
-`update-docs` reads every file in this folder on each run and keeps files from the same folder in the same batch. Many small files in one folder are fine; one file past roughly 100 KB gets a reading agent to itself, so split a doc before it reaches that size.
+`/boom-product:update-docs` reads every file in this folder on each run and keeps files from the same folder in the same batch. Many small files in one folder are fine; one file past roughly 100 KB gets a reading agent to itself, so split a doc before it reaches that size.

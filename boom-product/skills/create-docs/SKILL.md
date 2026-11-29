@@ -1,13 +1,13 @@
 ---
 name: create-docs
-description: Turn a finished product specification into a durable docs folder - a brief PRD.md, a decisions.md table, and the further docs this project needs (data model, API routes, screens and features, architecture, topic docs) - after proposing a doc map and getting it approved. Use when the user says "create the docs", "turn this spec into docs", "write the PRD and docs from the spec", "set up the docs folder", or "split the specification into docs". Do NOT use to write or brainstorm the specification itself, to update existing docs after a code change (use update-docs), to design a feature for an existing codebase (use create-feature), or to write the implementation plan (use create-plan).
+description: Turn a finished product specification into a durable docs folder - a brief PRD.md, a decisions.md table, and the further docs this project needs (data model, API routes, screens and features, architecture, topic docs) - after proposing a doc map and getting it approved. Use when the user says "create the docs", "turn this spec into docs", "write the PRD and docs from the spec", "set up the docs folder", or "split the specification into docs". Do NOT use to write or brainstorm the specification itself, to update existing docs after a code change (use boom-product:update-docs), to design a feature for an existing codebase (use boom-product:create-feature), or to write the implementation plan (use boom-product:create-plan).
 argument-hint: "[path to the specification, optionally the docs folder]"
 allowed-tools: Read Glob Grep Write Edit
 ---
 
 # create-docs
 
-Turn a specification into a docs folder that stands on its own. Afterwards the docs are the single description of the system: `create-plan` plans from them and `update-docs` keeps them true.
+Turn a specification into a docs folder that stands on its own. Afterwards the docs are the single description of the system: `/boom-product:create-plan` plans from them and `/boom-product:update-docs` keeps them true.
 
 User input: $ARGUMENTS
 
@@ -18,7 +18,7 @@ These hold through every phase.
 1. **Docs say what code cannot.** Intent, reasons, contracts other systems rely on, invariants, lifecycles, limits. A passage that only restates what the code will say (a list of files, a function-by-function tour) rots first and helps least. Leave it out.
 2. **The specification is the source.** Carry over what it decided, with the reasons. Do not invent requirements and do not quietly close a gap or pick a side where the spec contradicts itself: ask, or record an open question.
 3. **Everything binding lands somewhere.** The docs must stand without the spec, because plans and later work are built from the docs alone. A rule, limit, contract, or decision that is in the spec and in no doc is lost to them.
-4. **One fact, one home.** Each fact is stated in exactly one doc; every other doc links to that heading. Two copies drift, and `update-docs` then has to find both.
+4. **One fact, one home.** Each fact is stated in exactly one doc; every other doc links to that heading. Two copies drift, and `/boom-product:update-docs` then has to find both.
 5. **Describe the system, not the project.** Present tense, as designed: "The service returns 202", never "we will return" or "draft 3 changed this". How the spec evolved belongs in `decisions.md` or nowhere.
 6. **Brief.** A doc a person will not read to the end protects nothing. The PRD fits on about a page. The exception is recorded evidence (probes, measurements), which is carried over whole because decisions rest on its detail.
 
@@ -114,7 +114,7 @@ Check and fix:
 Then report: the files written with one line each, what was dropped, open questions, anything still marked `proposed`, and any content that belongs outside `docs/` and was not written. Tell the user:
 
 - the next step is `/boom-product:create-plan`, which plans from these docs;
-- to keep the specification where it is for now: `create-plan` reads it alongside the docs to catch anything that did not make it across.
+- to keep the specification where it is for now: `/boom-product:create-plan` reads it alongside the docs to catch anything that did not make it across.
 
 ## Gotchas
 

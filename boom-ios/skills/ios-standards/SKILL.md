@@ -1,15 +1,11 @@
 ---
 name: ios-standards
-description: Swift and SwiftUI code quality standards for iOS apps -- naming, view and model structure, Swift concurrency, error handling, accessibility, user-facing strings, and file organization. Use when writing, reviewing, or refactoring Swift or SwiftUI code. Triggers on any task involving .swift files, SwiftUI views, @Observable models, async/await or Sendable problems, or when the user asks to review, clean up, improve, or write iOS code. Do NOT use to decide where code lives, which layer owns it, or how navigation and dependencies are wired (use ios-architecture), for writing tests (use ios-tests), or for project and build configuration (use ios-setup).
+description: Swift and SwiftUI code quality standards for iOS apps -- naming, view and model structure, Swift concurrency, error handling, accessibility, user-facing strings, and file organization. Use when writing, reviewing, or refactoring Swift or SwiftUI code. Triggers on any task involving .swift files, SwiftUI views, @Observable models, async/await or Sendable problems, or when the user asks to review, clean up, improve, or write iOS code. Do NOT use to decide where code lives, which layer owns it, or how navigation and dependencies are wired (use boom-ios:ios-architecture), for writing tests (use boom-ios:ios-tests), or for project and build configuration (use boom-ios:ios-setup).
 ---
 
 # iOS Standards
 
-When this skill is loaded, output exactly this line before any other response:
-
-> ios-standards
-
-Standards that apply whenever producing or evaluating Swift code in an iOS app. They cover how a file is written. Where the file belongs and what it may depend on is covered by `ios-architecture`.
+Standards that apply whenever producing or evaluating Swift code in an iOS app. They cover how a file is written. Where the file belongs and what it may depend on is covered by `/boom-ios:ios-architecture`.
 
 ## Naming
 
@@ -226,7 +222,7 @@ Drive this from `.task(id: model.searchText)` so the previous search is cancelle
 ## Error Handling
 
 - Define a specific error enum per domain; conform it to `Error` and `Equatable`.
-- Errors from frameworks are converted to Domain errors in the Data layer (see `ios-architecture`).
+- Errors from frameworks are converted to Domain errors in the Data layer (see `/boom-ios:ios-architecture`).
 - A model catches, then sets state the view can render. An error is never dropped.
 - User-facing wording is produced in one place per error type, from localized strings, never from `localizedDescription` of a framework error.
 

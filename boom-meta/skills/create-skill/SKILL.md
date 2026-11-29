@@ -68,7 +68,7 @@ Examples: a debugging workflow, an implementation-planning workflow, a post-inci
 
 Signals: the skill teaches a domain AND defines how to apply it step by step. The reference sections are consulted during specific workflow phases.
 
-Examples: this plugin's `create-mcp` (teaches MCP server design + defines a phased build process).
+Examples: this plugin's `/boom-meta:create-mcp` (teaches MCP server design + defines a phased build process).
 
 ### 1.2 Determine Structural Parameters
 

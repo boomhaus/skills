@@ -1,6 +1,6 @@
 ---
 name: update-docs
-description: Bring a project's docs folder back in line with a code change. Cheap docs-reader agents read every doc in size-limited batches and report the passages the change made stale, incomplete, or contradicted; this skill then fixes the clear ones and reports the ones that need a decision. Use when asked to "run update-docs", "update the docs for this change", "check the docs against this change", "which docs does this change affect", or "find stale docs". Also runs in report-only mode against a proposed change that is not implemented yet. Do NOT use it to write new docs from a specification (use create-docs), to review doc quality, or for CLAUDE.md and AGENTS.md files.
+description: Bring a project's docs folder back in line with a code change. Cheap docs-reader agents read every doc in size-limited batches and report the passages the change made stale, incomplete, or contradicted; this skill then fixes the clear ones and reports the ones that need a decision. Use when asked to "run update-docs", "update the docs for this change", "check the docs against this change", "which docs does this change affect", or "find stale docs". Also runs in report-only mode against a proposed change that is not implemented yet. Do NOT use it to write new docs from a specification (use boom-product:create-docs), to review doc quality, or for CLAUDE.md and AGENTS.md files.
 argument-hint: "[what changed, optionally the docs folder, optionally \"report only\"]"
 disable-model-invocation: false
 allowed-tools: Read Grep Edit
@@ -28,7 +28,7 @@ $ARGUMENTS
 | Mode | When | Edits docs |
 |---|---|---|
 | `apply` (default) | The change exists in the working tree or in commits | Yes, per Phase 4 |
-| `report` | The input says "report only", or the change is proposed and not implemented (for example a call from `create-feature`) | Never |
+| `report` | The input says "report only", or the change is proposed and not implemented (for example a call from `/boom-product:create-feature`) | Never |
 
 **Brief.** The brief is the only thing the agents know about the change, so its quality caps the result.
 

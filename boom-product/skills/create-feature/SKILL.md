@@ -1,13 +1,13 @@
 ---
 name: create-feature
-description: Work out whether and how a new feature belongs in an existing codebase before any planning. Surveys the code for an existing, close, or competing feature and for a smaller change that would give the same result, checks the idea against the PRD and recorded decisions, presents options for the user to choose from, then writes the chosen design and the list of doc passages it changes to plan/NNN-name/design.md. Use when the user says "create a feature", "I want to add a feature", "design this feature", "how would X fit into the codebase", or "should we build X". Do NOT use for a brand-new product from a specification (use create-docs), to split a settled design into steps (use create-plan), or to implement anything.
+description: Work out whether and how a new feature belongs in an existing codebase before any planning. Surveys the code for an existing, close, or competing feature and for a smaller change that would give the same result, checks the idea against the PRD and recorded decisions, presents options for the user to choose from, then writes the chosen design and the list of doc passages it changes to plan/NNN-name/design.md. Use when the user says "create a feature", "I want to add a feature", "design this feature", "how would X fit into the codebase", or "should we build X". Do NOT use for a brand-new product from a specification (use boom-product:create-docs), to split a settled design into steps (use boom-product:create-plan), or to implement anything.
 argument-hint: "[the feature idea]"
 allowed-tools: Read Glob Grep Write
 ---
 
 # create-feature
 
-Take a feature idea, find the cheapest change that meets the need behind it, and write the design that `create-plan` turns into steps.
+Take a feature idea, find the cheapest change that meets the need behind it, and write the design that `/boom-product:create-plan` turns into steps.
 
 The feature idea: $ARGUMENTS
 
@@ -18,7 +18,7 @@ These hold through every phase.
 1. **Solve the need, not the request.** The user asked for a feature; what they have is a need. The best outcome is often that it already exists, that a close feature takes a small extension, or that a change elsewhere makes it unnecessary. Look for those before designing anything new.
 2. **Claims about the codebase carry a path.** "There is already an export job" names the file. A fit analysis built on a guess about the code sends the plan in the wrong direction.
 3. **The user chooses the approach.** Present options with what each costs and leaves out, recommend one, and wait. Do not design the option you prefer before it is chosen.
-4. **Public contracts are settled here.** New or changed routes, stored data, and screens are specified completely in the design, because the plan treats them as given. Internal interfaces are left to `create-plan`.
+4. **Public contracts are settled here.** New or changed routes, stored data, and screens are specified completely in the design, because the plan treats them as given. Internal interfaces are left to `/boom-product:create-plan`.
 5. **Nothing is implemented or edited.** This skill writes one file, `design.md`. Docs are not edited here: each doc change lands later, in the step whose code makes it true.
 
 ## Phase 0: Understand the need
@@ -132,7 +132,7 @@ With no docs folder, skip this phase and say so in the design.
 - Presenting one option with a rival added for show takes the choice away from the user. If only one option is real, say so plainly.
 - A design that says "add an endpoint for X" leaves the contract to the planner, who is told not to invent one. Specify the request, responses, and errors.
 - Editing the docs now, before the code exists, makes them describe a system that is not there. List the passages; the steps make the edits.
-- Running update-docs in its default mode here would edit docs for a change that has not happened. Ask for report-only.
+- Running boom-product:update-docs in its default mode here would edit docs for a change that has not happened. Ask for report-only.
 - A feature that overturns a decision without saying so lands as a silent contradiction in `decisions.md`. Name the ID and draft the superseding row.
 
 Add an entry here whenever this skill produces a design that needed correcting: what went wrong, and what to do instead.

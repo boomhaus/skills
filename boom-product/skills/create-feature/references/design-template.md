@@ -1,6 +1,6 @@
 # Feature Design Template
 
-The file `create-feature` writes to `plan/NNN-name/design.md`. `create-plan` reads it as its source, so every section is written for a reader who was not in the conversation. A section with nothing to say gets one line saying so.
+The file `create-feature` writes to `plan/NNN-name/design.md`. `/boom-product:create-plan` reads it as its source, so every section is written for a reader who was not in the conversation. A section with nothing to say gets one line saying so.
 
 ```markdown
 # <Feature name>: Design
@@ -58,7 +58,7 @@ docs use. "None" when the feature changes no public contract.>
 
 ## Docs to update
 
-<From update-docs in report-only mode. Each entry: file, the quoted line, and what it must
+<From boom-product:update-docs in report-only mode. Each entry: file, the quoted line, and what it must
 say once the feature lands.>
 
 - `docs/<file>.md:<line>` - "<quoted line>"
@@ -74,5 +74,5 @@ say once the feature lands.>
 Notes:
 
 - **Public contract changes** are written so they can be moved into the docs unchanged. Use the templates the project's existing docs follow for a route or an entity.
-- **Where it lives** names modules, not functions. Signatures and shared types are designed by `create-plan`.
+- **Where it lives** names modules, not functions. Signatures and shared types are designed by `/boom-product:create-plan`.
 - **New decisions** take the next free IDs after the last row of `docs/decisions.md`. They are `proposed` in this file; the step that puts a decision into effect appends its row to `docs/decisions.md` as `accepted`.

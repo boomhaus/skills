@@ -1,6 +1,6 @@
 # Doc Templates
 
-Templates for the files `create-docs` writes. Keep the headings and their order so readers and `update-docs` find the same thing in the same place across projects. Drop a section that has nothing to say.
+Templates for the files `create-docs` writes. Keep the headings and their order so readers and `/boom-product:update-docs` find the same thing in the same place across projects. Drop a section that has nothing to say.
 
 Conventions for every doc:
 

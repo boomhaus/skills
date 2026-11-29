@@ -1,6 +1,6 @@
 ---
 name: docs-reader
-description: "Reads an assigned batch of Markdown docs in full and reports every passage that a described code change makes stale, incomplete, or contradicted. Dispatched by the update-docs skill, one instance per batch, with a `<brief>` describing the change and a `<files>` list. Returns JSON findings with a verbatim quote per passage plus the list of files it read. Reads only; never edits docs and never reads code."
+description: "Reads an assigned batch of Markdown docs in full and reports every passage that a described code change makes stale, incomplete, or contradicted. Dispatched by the boom-product:update-docs skill, one instance per batch, with a `<brief>` describing the change and a `<files>` list. Returns JSON findings with a verbatim quote per passage plus the list of files it read. Reads only; never edits docs and never reads code."
 model: haiku
 tools: Read
 color: orange

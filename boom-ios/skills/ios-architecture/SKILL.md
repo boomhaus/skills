@@ -1,15 +1,11 @@
 ---
 name: ios-architecture
-description: iOS app structure for single-app SwiftUI projects -- where code lives, which layer owns it, how dependencies are injected, how screens are reached, and how the data layer is shaped. Use when planning or building a feature, adding a screen, a repository, an API client or persistence, wiring a dependency, designing navigation, or reviewing the structure of Swift/SwiftUI code. Also use when the user asks "where should this live?", "which layer owns this?", "repository or client?", "how do I inject this?", "how should this screen be presented?", or wants an architecture review. Do NOT use for naming, concurrency, error-handling or accessibility rules (use ios-standards), for writing tests (use ios-tests), or for creating a project and its build configuration (use ios-setup).
+description: iOS app structure for single-app SwiftUI projects -- where code lives, which layer owns it, how dependencies are injected, how screens are reached, and how the data layer is shaped. Use when planning or building a feature, adding a screen, a repository, an API client or persistence, wiring a dependency, designing navigation, or reviewing the structure of Swift/SwiftUI code. Also use when the user asks "where should this live?", "which layer owns this?", "repository or client?", "how do I inject this?", "how should this screen be presented?", or wants an architecture review. Do NOT use for naming, concurrency, error-handling or accessibility rules (use boom-ios:ios-standards), for writing tests (use boom-ios:ios-tests), or for creating a project and its build configuration (use boom-ios:ios-setup).
 ---
 
 # iOS Architecture
 
-When this skill is loaded, output exactly this line before any other response:
-
-> ios-architecture
-
-Structure for a single SwiftUI app built by a small team: one app target, plain SwiftUI with `@Observable` models, no architecture framework. The rules below decide where a piece of code goes and what it may depend on. Line-level rules (naming, concurrency, error handling) belong to `ios-standards`.
+Structure for a single SwiftUI app built by a small team: one app target, plain SwiftUI with `@Observable` models, no architecture framework. The rules below decide where a piece of code goes and what it may depend on. Line-level rules (naming, concurrency, error handling) belong to `/boom-ios:ios-standards`.
 
 A project's own documented convention wins over this skill. When existing code conflicts with a rule here, say so and let the user decide; do not silently rewrite it.
 

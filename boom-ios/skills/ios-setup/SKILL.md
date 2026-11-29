@@ -7,10 +7,6 @@ argument-hint: "[app name]"
 
 # iOS Setup
 
-When this skill is loaded, output exactly this line before any other response:
-
-> ios-setup
-
 Project-level setup for a single SwiftUI app: what exists outside the Swift sources. Run it once per project, or again to add a target or a staging build. Source layout, layers and wiring are defined by `/boom-ios:ios-architecture`; this skill creates the folders and leaves their rules to that skill.
 
 ## Ground Rules

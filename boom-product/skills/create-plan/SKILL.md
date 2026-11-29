@@ -1,6 +1,6 @@
 ---
 name: create-plan
-description: Turn the project's docs (cross-checked against the original specification while it still exists, and a feature design when there is one) into an implementation plan in ./plan/NNN-name/ - an index.md plus step-1.md, step-2.md, ... - where each step is small enough to review, big enough to matter, and fixes every interface the implementer must honour. The planning model does the design thinking; a cheaper model implements one step at a time. Use when the user says "create the plan", "plan the implementation", "split this into steps", "break this down into implementation steps", or "write the plan files", typically after create-docs or create-feature. Do NOT use to write docs from a specification (use create-docs), to decide whether and how a feature fits (use create-feature), to implement the steps, or for a quick in-chat task list.
+description: Turn the project's docs (cross-checked against the original specification while it still exists, and a feature design when there is one) into an implementation plan in ./plan/NNN-name/ - an index.md plus step-1.md, step-2.md, ... - where each step is small enough to review, big enough to matter, and fixes every interface the implementer must honour. The planning model does the design thinking; a cheaper model implements one step at a time. Use when the user says "create the plan", "plan the implementation", "split this into steps", "break this down into implementation steps", or "write the plan files", typically after boom-product:create-docs or create-feature. Do NOT use to write docs from a specification (use boom-product:create-docs), to decide whether and how a feature fits (use boom-product:create-feature), to implement the steps, or for a quick in-chat task list.
 argument-hint: "[plan name or existing plan folder]"
 allowed-tools: Read Glob Grep Write Edit
 ---
@@ -30,12 +30,12 @@ These hold through every phase.
 
    | Situation | Source |
    |---|---|
-   | The user names a plan folder holding `design.md` (written by `create-feature`) | That design, plus `docs/` |
+   | The user names a plan folder holding `design.md` (written by `/boom-product:create-feature`) | That design, plus `docs/` |
    | A `docs/` folder exists and the whole product is to be planned | `docs/`, cross-checked against the specification if it still exists (step 5) |
    | Only a specification exists, no `docs/` | Say that plans link to docs and offer `/boom-product:create-docs` first. Proceed from the spec alone only if the user asks; steps then carry the facts themselves. |
    | No settled design at all | Say so and stop. This skill plans a settled design; it does not produce one. |
 
-2. **Resolve the plan folder.** Plans live in `plan/NNN-name/`: a three-digit number and a short hyphenated name (`plan/001-job-service/`, `plan/002-webhooks/`). If `create-feature` already made the folder, use it. Otherwise take the next free number after the highest in `plan/`, starting at `001`.
+2. **Resolve the plan folder.** Plans live in `plan/NNN-name/`: a three-digit number and a short hyphenated name (`plan/001-job-service/`, `plan/002-webhooks/`). If `/boom-product:create-feature` already made the folder, use it. Otherwise take the next free number after the highest in `plan/`, starting at `001`.
 3. **Never overwrite a plan.** If the folder already holds `index.md` or `step-*.md`, tell the user what is there and ask whether to replace it or take a new number.
 4. **Read the source in full:** every doc under `docs/` that the work touches, always including `PRD.md` and `decisions.md`, and `design.md` when present.
 5. **Cross-check the docs against the specification, if one still exists.** Ask for its path if the user has not given it and the docs were written from one; skip this step when there is none, as for a feature. Read the specification to its last line yourself, in this context: the reasons and edge cases in it inform the interface design, so this is not a check to hand to another agent. Steps still link only to the docs. Whatever the specification holds that the docs lack or state differently is a defect in the docs:

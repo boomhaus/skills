@@ -90,7 +90,7 @@ written from fresh docs.>
 - **Design notes** hold choices specific to this step. Project-wide decisions are cited by ID, not re-argued.
 - **Acceptance criteria** describe behaviour, not implementation: "A request without a token gets a 401 and no data", not "The middleware calls `verifyToken`".
 - **Testing** entries say what and why only.
-- **Docs to update** is written so the implementer can make the edit without judgement. `update-docs` runs after the step and catches what this list missed.
+- **Docs to update** is written so the implementer can make the edit without judgement. `/boom-product:update-docs` runs after the step and catches what this list missed.
 
 ## Index file: `index.md`
 
@@ -106,7 +106,7 @@ written from fresh docs.>
 - [PRD](../../docs/PRD.md)
 - [Decisions](../../docs/decisions.md)
 - <other docs this plan builds from, one line each>
-- [Feature design](design.md) <when the plan came from create-feature>
+- [Feature design](design.md) <when the plan came from boom-product:create-feature>
 
 ## How to use this plan
 

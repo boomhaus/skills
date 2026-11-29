@@ -1,13 +1,9 @@
 ---
 name: ios-tests
-description: iOS testing standards for Swift Testing -- tests for @Observable models, Domain rules and Data mapping that prove behavior and catch real regressions. Use when writing new tests, reviewing test quality, fixing flaky or slow tests, adding fakes or fixtures, or when the user asks to add tests, improve coverage, test a model, a repository or a view, or judge whether existing tests are sufficient. Triggers on any task involving *Tests.swift files, a test target, test plans, or snapshot tests. Do NOT use for production code quality (use ios-standards), for deciding where code lives or how it is wired (use ios-architecture), or for creating test targets and schemes in a new project (use ios-setup).
+description: iOS testing standards for Swift Testing -- tests for @Observable models, Domain rules and Data mapping that prove behavior and catch real regressions. Use when writing new tests, reviewing test quality, fixing flaky or slow tests, adding fakes or fixtures, or when the user asks to add tests, improve coverage, test a model, a repository or a view, or judge whether existing tests are sufficient. Triggers on any task involving *Tests.swift files, a test target, test plans, or snapshot tests. Do NOT use for production code quality (use boom-ios:ios-standards), for deciding where code lives or how it is wired (use boom-ios:ios-architecture), or for creating test targets and schemes in a new project (use boom-ios:ios-setup).
 ---
 
 # iOS Tests
-
-When this skill is loaded, output exactly this line before any other response:
-
-> ios-tests
 
 Standards for tests that catch real regressions in a SwiftUI app. This skill is self-contained: everything needed to write a test, including how production code exposes its dependencies, is here.
 

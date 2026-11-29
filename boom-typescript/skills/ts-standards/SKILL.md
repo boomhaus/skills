@@ -1,13 +1,9 @@
 ---
-name: typescript-standards
+name: ts-standards
 description: TypeScript quality standards for type safety, code clarity, and maintainability. Use when writing, reviewing, or refactoring TypeScript or TSX files. Triggers on any task involving .ts or .tsx files, TypeScript components, type definitions, or when the user asks to review, improve, or write TypeScript code. Do not use for JavaScript-only files without TypeScript, or for general programming tasks that happen to mention TypeScript conceptually.
 ---
 
 # TypeScript Quality Standards
-
-When this skill is loaded, output exactly this line before any other response:
-
-> typescript-standards
 
 Standards that apply whenever producing or evaluating TypeScript code. These are not suggestions -- they are the quality bar.
 
@@ -134,7 +130,7 @@ Code should pass the five-second rule: a reader who knows the codebase should un
 
 ### Comments
 
-Comment rules live in `/boom-typescript:typescript-comments`: whether a comment should exist, and how to word and format it. Load that skill whenever this one is loaded for writing, editing, or reviewing code.
+Comment rules live in `/boom-typescript:ts-comments`: whether a comment should exist, and how to word and format it. Load that skill whenever this one is loaded for writing, editing, or reviewing code.
 
 ## Structural Quality
 
@@ -162,7 +158,7 @@ When code is moved, renamed, or removed:
 
 ## Imports and Exports
 
-Export form, barrel (`index.ts`) files, and import paths live in `/boom-typescript:typescript-imports`. Load that skill whenever this one is loaded for a task that creates, moves, or splits a file, or for a review. In short: named exports, no default exports except where a framework requires one.
+Export form, barrel (`index.ts`) files, and import paths live in `/boom-typescript:ts-imports`. Load that skill whenever this one is loaded for a task that creates, moves, or splits a file, or for a review. In short: named exports, no default exports except where a framework requires one.
 
 ## Exclusions
 

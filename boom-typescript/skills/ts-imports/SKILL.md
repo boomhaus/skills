@@ -1,15 +1,11 @@
 ---
-name: typescript-imports
-description: "Governs how TypeScript modules export and import -- named exports instead of default exports, barrel (index.ts) files only at package entry points, and import paths (relative, `#` subpath imports, aliases, cross-package). Use on ANY task that creates, moves, renames, or splits a .ts or .tsx file or adds a directory, even when the request never mentions imports, because every new file needs an export form and every new folder tempts an index.ts. Use it when reviewing TypeScript code too. Load it alongside typescript-standards, not instead of it. Also use when the user says \"export default\", \"add an index.ts\", \"re-export\", \"barrel file\", \"set up path aliases\", \"@/ imports\", \"clean up these ../../ imports\", \"convert to named exports\", or asks about a circular dependency, a bundle that is not tree-shaken, or importing from another package's src. Do NOT use for import sorting or ordering, `import type` questions (use typescript-standards), edits inside an existing file that add no export or import, ESM/CommonJS interop errors, or non-TypeScript languages."
+name: ts-imports
+description: "Governs how TypeScript modules export and import -- named exports instead of default exports, barrel (index.ts) files only at package entry points, and import paths (relative, `#` subpath imports, aliases, cross-package). Use on ANY task that creates, moves, renames, or splits a .ts or .tsx file or adds a directory, even when the request never mentions imports, because every new file needs an export form and every new folder tempts an index.ts. Use it when reviewing TypeScript code too. Load it alongside boom-typescript:ts-standards, not instead of it. Also use when the user says \"export default\", \"add an index.ts\", \"re-export\", \"barrel file\", \"set up path aliases\", \"@/ imports\", \"clean up these ../../ imports\", \"convert to named exports\", or asks about a circular dependency, a bundle that is not tree-shaken, or importing from another package's src. Do NOT use for import sorting or ordering, `import type` questions (use boom-typescript:ts-standards), edits inside an existing file that add no export or import, ESM/CommonJS interop errors, or non-TypeScript languages."
 ---
 
 # TypeScript Imports and Exports
 
-When this skill is loaded, output exactly this line before any other response:
-
-> typescript-imports
-
-How a TypeScript module exposes what it defines and how other modules reach it: export form, barrel (`index.ts`) files, and import paths. This skill is the single source for these rules; `/boom-typescript:typescript-standards` and `/boom-typescript:typescript-architecture` defer to it. Type-only imports (`import type`) belong to `typescript-standards`. Import order and grouping belong to the linter.
+How a TypeScript module exposes what it defines and how other modules reach it: export form, barrel (`index.ts`) files, and import paths. This skill is the single source for these rules; `/boom-typescript:ts-standards` and `/boom-typescript:ts-architecture` defer to it. Type-only imports (`import type`) belong to `/boom-typescript:ts-standards`. Import order and grouping belong to the linter.
 
 An explicit project rule (a lint config, CLAUDE.md, or a convention the user states) overrides anything here.
 

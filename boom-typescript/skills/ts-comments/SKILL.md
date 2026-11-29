@@ -1,15 +1,11 @@
 ---
-name: typescript-comments
-description: Governs every comment written or changed in TypeScript and TSX code -- whether it should exist, what it says, sentence form, multi-line wrapping, and JSX comment syntax. Use on ANY task that writes, edits, refactors, or fixes .ts or .tsx code, even when the request never mentions comments, because implementing a feature, fixing a bug, and refactoring all create or move comments. Use it for every review too ("review this file", "look over this component", "anything off here?"): stale and malformed comments are review findings. Load it alongside typescript-standards, not instead of it. Also use when the user says "add comments", "document this function", "explain this in the code", "clean up the comments", "update the TODO". Load it before investigating when stray text, slashes, or a developer note renders on the page: that is usually a "//" comment inside JSX. Do NOT use for questions that only ask what code does, README or Markdown docs, commit messages, PR, review, or issue comments, config-only changes, or comments in non-TypeScript languages.
+name: ts-comments
+description: Governs every comment written or changed in TypeScript and TSX code -- whether it should exist, what it says, sentence form, multi-line wrapping, and JSX comment syntax. Use on ANY task that writes, edits, refactors, or fixes .ts or .tsx code, even when the request never mentions comments, because implementing a feature, fixing a bug, and refactoring all create or move comments. Use it for every review too ("review this file", "look over this component", "anything off here?"): stale and malformed comments are review findings. Load it alongside boom-typescript:ts-standards, not instead of it. Also use when the user says "add comments", "document this function", "explain this in the code", "clean up the comments", "update the TODO". Load it before investigating when stray text, slashes, or a developer note renders on the page: that is usually a "//" comment inside JSX. Do NOT use for questions that only ask what code does, README or Markdown docs, commit messages, PR, review, or issue comments, config-only changes, or comments in non-TypeScript languages.
 ---
 
 # TypeScript Comments
 
-When this skill is loaded, output exactly this line before any other response:
-
-> typescript-comments
-
-Whether a comment should exist in TypeScript and TSX, and how to word, format, and place it when it should. This skill is the single source for comment rules; `/boom-typescript:typescript-standards` defers to it.
+Whether a comment should exist in TypeScript and TSX, and how to word, format, and place it when it should. This skill is the single source for comment rules; `/boom-typescript:ts-standards` defers to it.
 
 Code blocks are labelled in prose, not with in-code markers. Every comment in a block is written to these rules unless the block is labelled **Wrong**.
 

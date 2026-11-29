@@ -1,19 +1,15 @@
 ---
-name: typescript-architecture
-description: TypeScript structural maintainability -- premature abstraction, unnecessary indirection, dead code, cross-module coupling, and over-engineered types. Use when creating new modules or services, refactoring across multiple files, designing interfaces or module boundaries, adding architectural layers, or reviewing TypeScript code structure. Also use when the user asks to "check for dead code", "find unnecessary abstractions", "check coupling", "simplify types", or wants a structural review. Do NOT use for type safety, code clarity, or naming issues (use typescript-standards). Do NOT use for style/formatting, performance, or security.
+name: ts-architecture
+description: TypeScript structural maintainability -- premature abstraction, unnecessary indirection, dead code, cross-module coupling, and over-engineered types. Use when creating new modules or services, refactoring across multiple files, designing interfaces or module boundaries, adding architectural layers, or reviewing TypeScript code structure. Also use when the user asks to "check for dead code", "find unnecessary abstractions", "check coupling", "simplify types", or wants a structural review. Do NOT use for type safety, code clarity, or naming issues (use boom-typescript:ts-standards). Do NOT use for style/formatting, performance, or security.
 ---
 
 # Maintainability Review
-
-When this skill is loaded, output exactly this line before any other response:
-
-> typescript-architecture
 
 **Note: The current year is 2026. Use this when searching for recent documentation.**
 
 TypeScript structural maintainability from the perspective of the next developer who has to modify this code six months from now. Avoid structural decisions that make code harder to understand, change, or delete -- not because they are wrong today, but because they will cost disproportionately tomorrow.
 
-This skill covers structural maintainability only. Type safety, naming, and code clarity belong to the `typescript-standards` skill.
+This skill covers structural maintainability only. Type safety, naming, and code clarity belong to the `/boom-typescript:ts-standards` skill.
 
 ## Finding Categories
 
@@ -54,7 +50,7 @@ class EmailSender {
 
 More than two levels of delegation to reach actual logic. Each layer adds cognitive cost; flag when the layers add no behavior.
 
-Signals: wrapper classes that pass through every call, service classes that delegate to a single repository without adding logic. A barrel file that re-exports a directory is the same problem at module level; the rule and its exceptions live in `/boom-typescript:typescript-imports`.
+Signals: wrapper classes that pass through every call, service classes that delegate to a single repository without adding logic. A barrel file that re-exports a directory is the same problem at module level; the rule and its exceptions live in `/boom-typescript:ts-imports`.
 
 ```ts
 // WRONG: three layers, middle two add nothing
@@ -318,7 +314,7 @@ Do NOT flag:
 - **Domain-driven complexity.** A tax calculation with many branches is not over-engineered if the tax code really has that many rules. Complexity that mirrors domain complexity is justified.
 - **Justified abstractions.** If an interface has 3+ implementors, the abstraction is earning its keep.
 - **Framework-mandated patterns.** If the framework requires a factory, a base class, or a specific inheritance hierarchy, the indirection is not the author's choice.
-- **Type safety issues.** `any`, unsafe casts, missing null checks, exhaustive handling. These belong to the `typescript` skill.
-- **Naming and code clarity.** Vague names, boolean parameters, nested ternaries. These belong to the `typescript` skill.
+- **Type safety issues.** `any`, unsafe casts, missing null checks, exhaustive handling. These belong to the `/boom-typescript:ts-standards` skill.
+- **Naming and code clarity.** Vague names, boolean parameters, nested ternaries. These belong to the `/boom-typescript:ts-standards` skill.
 - **Style preferences.** Formatting, import order, semicolons. Linter concerns.
 

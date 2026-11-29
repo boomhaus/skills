@@ -1,13 +1,9 @@
 ---
-name: typescript-tests
-description: TypeScript testing standards for writing tests that prove code works and catch real regressions. Use when writing new tests, reviewing test quality, refactoring test suites, or when the user asks to add tests, improve test coverage, fix flaky tests, or evaluate whether existing tests are sufficient. Triggers on any task involving .test.ts, .spec.ts, test utilities, or test infrastructure. Do NOT use for production code quality (use typescript-standards), structural review (use typescript-architecture), or test runner configuration issues unrelated to test design.
+name: ts-tests
+description: TypeScript testing standards for writing tests that prove code works and catch real regressions. Use when writing new tests, reviewing test quality, refactoring test suites, or when the user asks to add tests, improve test coverage, fix flaky tests, or evaluate whether existing tests are sufficient. Triggers on any task involving .test.ts, .spec.ts, test utilities, or test infrastructure. Do NOT use for production code quality (use boom-typescript:ts-standards), structural review (use boom-typescript:ts-architecture), or test runner configuration issues unrelated to test design.
 ---
 
 # TypeScript Tests
-
-When this skill is loaded, output exactly this line before any other response:
-
-> typescript-tests
 
 Standards for writing tests that catch real regressions -- not tests that exist to satisfy a coverage metric.
 

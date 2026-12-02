@@ -1,6 +1,6 @@
 {
   "name": "boomhaus-skills",
-  "description": "Boomhaus Claude Code plugins: business evaluation, product docs and planning, engineering workflows, TypeScript standards, React standards, iOS standards, and plugin-authoring tools.",
+  "description": "Boomhaus Claude Code plugins: business evaluation, product docs and planning, brand tone of voice, engineering workflows, TypeScript standards, React standards, iOS standards, and plugin-authoring tools.",
   "owner": {
     "name": "rojcyk"
   },
@@ -19,6 +19,11 @@
       "name": "boom-product",
       "source": "./boom-product",
       "description": "Product workflow: turn a specification into project docs (PRD, decisions, data model, API and feature docs), design features against an existing codebase, write step-by-step implementation plans with fixed interfaces, and keep the docs in line with code changes."
+    },
+    {
+      "name": "boom-brand",
+      "source": "./boom-brand",
+      "description": "Brand tools: a guided tone-of-voice workshop that turns company material into a reusable voice skill, calibrated on sample copy and improved by feedback."
     },
     {
       "name": "boom-meta",

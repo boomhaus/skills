@@ -1,0 +1,10 @@
+{
+  "name": "boom-brand",
+  "version": "0.1.0",
+  "description": "Brand tools: a guided tone-of-voice workshop that turns company material into a reusable voice skill, calibrated on sample copy and improved by feedback.",
+  "author": {
+    "name": "rojcyk"
+  },
+  "homepage": "https://github.com/boomhaus/skills",
+  "repository": "https://github.com/boomhaus/skills"
+}
